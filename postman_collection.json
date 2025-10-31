@@ -1,0 +1,242 @@
+{
+  "info": {
+    "name": "Ingresso API - Sistema de Gestão de Ingressos",
+    "description": "Coleção completa de endpoints para testar a API REST",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"João Silva\",\n  \"email\": \"joao@email.com\",\n  \"password\": \"senha123\",\n  \"role\": \"CUSTOMER\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/users",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/users/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", "1"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"joao@email.com\",\n  \"password\": \"senha123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Show Rock in Rio\",\n  \"description\": \"Festival de música\",\n  \"eventDate\": \"2025-12-31T20:00:00\",\n  \"location\": \"Rio de Janeiro - RJ\",\n  \"totalTickets\": 1000,\n  \"price\": 150.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/events?organizerId=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events"],
+              "query": [
+                {
+                  "key": "organizerId",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Available Events",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/events/available",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", "available"]
+            }
+          }
+        },
+        {
+          "name": "Get Event by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/events/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tickets",
+      "item": [
+        {
+          "name": "Purchase Ticket",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/tickets/purchase?eventId=1&customerId=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "tickets", "purchase"],
+              "query": [
+                {
+                  "key": "eventId",
+                  "value": "1"
+                },
+                {
+                  "key": "customerId",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Tickets by Customer",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/tickets/customer/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "tickets", "customer", "1"]
+            }
+          }
+        },
+        {
+          "name": "Use Ticket",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{base_url}}/api/tickets/use?ticketCode=TKT-ABCD1234",
+              "host": ["{{base_url}}"],
+              "path": ["api", "tickets", "use"],
+              "query": [
+                {
+                  "key": "ticketCode",
+                  "value": "TKT-ABCD1234"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancel Ticket",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{base_url}}/api/tickets/1/cancel",
+              "host": ["{{base_url}}"],
+              "path": ["api", "tickets", "1", "cancel"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Generate Event Report",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/reports/event/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reports", "event", "1"]
+            }
+          }
+        },
+        {
+          "name": "Generate Daily Report",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/reports/daily",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reports", "daily"]
+            }
+          }
+        },
+        {
+          "name": "Get All Reports",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/reports",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reports"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
